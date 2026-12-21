@@ -1,9 +1,12 @@
 {
+  // Envoi direct par FormSubmit (formsubmit.co) : le message arrive dans la boîte de TO,
+  // sans ouvrir la messagerie du visiteur. Si l'envoi échoue, le texte est proposé à copier.
   const TO = 'jm-optiprocess@outlook.com';
+  const ENDPOINT = 'https://formsubmit.co/ajax/' + TO;
   const $ = id => document.getElementById(id);
   const SUJETS = {
     flux: 'Gestion des flux',
-    qualiweb: 'QualiWeb',
+    pilotys: 'Pilotys',
     devis: 'Devis semi-automatique',
     specifique: 'Développement spécifique artisan',
     processus: 'Optimisation de processus',
@@ -20,10 +23,12 @@
   choisirSujet();
   addEventListener('hashchange', choisirSujet);
 
-  $('contact-form').addEventListener('submit', e => {
+  const form = $('contact-form'), send = $('send'), err = $('err'), ok = $('ok'), out = $('out');
+
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     const nom = $('f-nom').value.trim(), mail = $('f-email').value.trim(), msg = $('f-msg').value.trim();
-    const err = $('err');
+    ok.classList.remove('on'); out.classList.remove('on');
     if (!nom || !/^\S+@\S+\.\S+$/.test(mail) || !msg) {
       err.textContent = 'Renseignez votre nom, une adresse e-mail valide et votre message.';
       return;
@@ -32,9 +37,29 @@
     const ent = $('f-ent').value.trim(), sujet = $('f-sujet').value;
     const subject = 'Demande de contact Optiprocess : ' + sujet;
     const body = 'Nom : ' + nom + '\nE-mail : ' + mail + (ent ? '\nEntreprise : ' + ent : '') + '\nSujet : ' + sujet + '\n\n' + msg;
-    $('out-text').textContent = 'Objet : ' + subject + '\n\n' + body;
-    $('out').classList.add('on');
-    try { location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); } catch (x) {}
+
+    send.disabled = true; send.textContent = 'Envoi en cours…';
+    try {
+      const r = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          Nom: nom, email: mail, Entreprise: ent || '—', Sujet: sujet, Message: msg,
+          _subject: subject, _replyto: mail, _template: 'table', _captcha: 'false',
+          _honey: $('f-site').value
+        })
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || 'HTTP ' + r.status);
+      form.reset();
+      choisirSujet();
+      ok.classList.add('on');
+    } catch (x) {
+      $('out-text').textContent = 'Objet : ' + subject + '\n\n' + body;
+      out.classList.add('on');
+    } finally {
+      send.disabled = false; send.textContent = 'Envoyer mon message';
+    }
   });
 
   $('copy').addEventListener('click', () => {

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact · Optiprocess, Vendée et Deux-Sèvres</title>
-<meta name="description" content="Contactez Optiprocess pour un échange gratuit de 30 minutes sur vos processus, QualiWeb ou le devis semi-automatique.">
+<meta name="description" content="Contactez Optiprocess pour un échange gratuit de 30 minutes sur vos processus, Pilotys ou le devis semi-automatique.">
 <!-- SEO -->
 <link rel="canonical" href="https://jonathan85490.github.io/optiprocess/contact.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Optiprocess">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Contact · Optiprocess, Vendée et Deux-Sèvres">
-<meta property="og:description" content="Contactez Optiprocess pour un échange gratuit de 30 minutes sur vos processus, QualiWeb ou le devis semi-automatique.">
+<meta property="og:description" content="Contactez Optiprocess pour un échange gratuit de 30 minutes sur vos processus, Pilotys ou le devis semi-automatique.">
 <meta property="og:url" content="https://jonathan85490.github.io/optiprocess/contact.html">
 <meta property="og:image" content="https://jonathan85490.github.io/optiprocess/logos/png/partage-optiprocess.png">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=3">
 <link rel="icon" href="logos/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="logos/svg/icone-marine.svg">
 <link rel="apple-touch-icon" href="logos/png/icone-marine-180.png">
@@ -67,7 +67,7 @@
           <select id="f-sujet" name="sujet">
             <option>Échange de 30 minutes</option>
             <option>Gestion des flux</option>
-            <option>QualiWeb</option>
+            <option>Pilotys</option>
             <option>Devis semi-automatique</option>
             <option>Développement spécifique artisan</option>
             <option>Optimisation de processus</option>
@@ -77,10 +77,14 @@
         </label>
       </div>
       <label for="f-msg">Votre message<textarea id="f-msg" name="message" required></textarea></label>
-      <button class="btn" type="submit" id="send">Préparer mon message</button>
+      <div class="hp" aria-hidden="true"><label for="f-site">Ne pas remplir<input id="f-site" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn" type="submit" id="send">Envoyer mon message</button>
       <p class="small" id="err" role="alert"></p>
+      <div class="out ok" id="ok" role="status">
+        <p><b>Merci, votre message est envoyé.</b> Je vous réponds rapidement pour fixer un échange.</p>
+      </div>
       <div class="out" id="out" aria-live="polite">
-        <p><b>Message prêt.</b> Si votre messagerie ne s'est pas ouverte, copiez le texte ci-dessous et envoyez-le à <b>jm-optiprocess@outlook.com</b>.</p>
+        <p><b>L'envoi n'a pas abouti.</b> Copiez le texte ci-dessous et envoyez-le à <b>jm-optiprocess@outlook.com</b>.</p>
         <pre id="out-text"></pre>
         <button class="btn" type="button" id="copy">Copier le message</button>
         <span class="small" id="copied"></span>
@@ -98,7 +102,7 @@
   </div>
 </footer>
 
-<script src="js/contact.js"></script>
+<script src="js/contact.js?v=3"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

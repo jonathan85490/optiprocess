@@ -10,7 +10,7 @@ Aperçu en ligne (artefact privé) : https://claude.ai/artifact/3Gkv2fArUF7MAbUr
 | Fichier | Onglet du menu | Contenu |
 |---|---|---|
 | `index.html` | Accueil | Accroche, « Du constat au résultat », 4 leviers, les deux solutions, zone d'intervention, appel au contact |
-| `industrie.html` | Solution pour l'industrie | Gestion des flux, QualiWeb (système qualité), galerie « QualiWeb en images », flux et qualité pilotés ensemble |
+| `industrie.html` | Solution pour l'industrie | Gestion des flux, Pilotys (système qualité), galerie « Pilotys en images », flux et qualité pilotés ensemble |
 | `artisans.html` | Solution pour les artisans | Devis semi-automatique (IA), développements sur mesure (facture, relances, suivi de chantier, planning), déroulé en 4 étapes |
 | `methode.html` | Méthode | Audit, conception, mise en œuvre, suivi ; principes de chaque mission |
 | `contact.html` | Me contacter | Formulaire de contact + adresse e-mail |
@@ -20,7 +20,7 @@ Aperçu en ligne (artefact privé) : https://claude.ai/artifact/3Gkv2fArUF7MAbUr
 
 - `css/style.css` : toute la mise en forme (couleurs bleu marine / turquoise, polices Sora et Source Sans 3, thème sombre automatique).
 - `js/contact.js` : formulaire de contact (utilisé uniquement par `contact.html`).
-- `img/` : captures de QualiWeb tirées de la présentation commerciale. Les noms de site, de personnes, de fichiers, les libellés « MTO » / « ligne Asc » et le graphique « Efficience & effectivité » y sont floutés.
+- `img/` : captures de Pilotys tirées de la présentation commerciale. Les noms de site, de personnes, de fichiers, les libellés « MTO » / « ligne Asc » et le graphique « Efficience & effectivité » y sont floutés.
 
 ## Logos (`logos/`)
 
@@ -46,7 +46,12 @@ Le favicon est déjà branché dans le `<head>` de chaque page (`logos/favicon.i
 
 ## Formulaire de contact
 
-Le site n'a pas de serveur : le formulaire **n'envoie rien lui-même**. À la validation, il ouvre la messagerie du visiteur avec un message prêt pour jm-optiprocess@outlook.com, et affiche aussi le texte avec un bouton « Copier ».
+Le formulaire **envoie directement le message** à jm-optiprocess@outlook.com grâce au service gratuit **FormSubmit** (formsubmit.co), sans compte et sans ouvrir la messagerie du visiteur. Réglage dans `js/contact.js` (constante `TO`).
+
+- **Activation (une seule fois)** : au tout premier envoi depuis le site en ligne, FormSubmit envoie un e-mail « Activate Form » à jm-optiprocess@outlook.com. Cliquer sur le lien qu'il contient ; les messages suivants arrivent ensuite normalement (vérifier aussi les courriers indésirables).
+- **Anti-spam** : un champ caché piège les robots.
+- **Si l'envoi échoue** (réseau, service indisponible), le texte du message s'affiche avec un bouton « Copier » pour l'envoyer à la main.
+- **Masquer l'adresse** (facultatif) : après activation, FormSubmit fournit un identifiant aléatoire à mettre à la place de l'adresse dans `ENDPOINT`.
 
 Le sujet se présélectionne selon le lien suivi :
 
@@ -54,7 +59,7 @@ Le sujet se présélectionne selon le lien suivi :
 |---|---|
 | `contact.html#echange` | Échange de 30 minutes |
 | `contact.html#flux` | Gestion des flux |
-| `contact.html#qualiweb` | QualiWeb |
+| `contact.html#pilotys` | Pilotys |
 | `contact.html#devis` | Devis semi-automatique |
 | `contact.html#specifique` | Développement spécifique artisan |
 | `contact.html#processus` | Optimisation de processus |
