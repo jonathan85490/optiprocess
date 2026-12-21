@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jonathan85490.github.io/optiprocess/sitemap.xml
+Sitemap: https://jm-optiprocess.fr/sitemap.xml

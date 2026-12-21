@@ -73,6 +73,26 @@ Dans `mentions-legales.html` (champs en pointillés) :
 - SIREN / SIRET
 - Adresse de l'activité
 
+## Nom de domaine : jm-optiprocess.fr
+
+Le site est hébergé par GitHub Pages (dépôt jonathan85490/optiprocess) et servi sur **https://jm-optiprocess.fr/** grâce au fichier `CNAME`.
+
+Enregistrements DNS à créer chez le registraire :
+
+| Type | Nom | Valeur |
+|---|---|---|
+| A | @ (jm-optiprocess.fr) | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+| AAAA | @ | 2606:50c0:8000::153 |
+| AAAA | @ | 2606:50c0:8001::153 |
+| AAAA | @ | 2606:50c0:8002::153 |
+| AAAA | @ | 2606:50c0:8003::153 |
+| CNAME | www | jonathan85490.github.io. |
+
+Supprimer les enregistrements A/AAAA ou la redirection « parking » créés par défaut par le registraire. Puis dans GitHub : Settings → Pages → Custom domain = `jm-optiprocess.fr`, et cocher **Enforce HTTPS** dès que la case est disponible (certificat créé automatiquement, jusqu'à 24 h).
+
 ## Référencement
 
 - Chaque page a un titre (moins de 60 caractères) et une description (moins de 160) qui lui sont propres.
