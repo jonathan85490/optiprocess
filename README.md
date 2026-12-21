@@ -90,6 +90,9 @@ Enregistrements DNS à créer chez le registraire :
 | AAAA | @ | 2606:50c0:8002::153 |
 | AAAA | @ | 2606:50c0:8003::153 |
 | CNAME | www | jonathan85490.github.io. |
+| TXT | @ | google-site-verification=pCJpXeDtp00gLUBUuiFzTdtuWzYa99NJvK553GfY7zs |
+
+L'enregistrement TXT prouve à Google Search Console que le domaine vous appartient (propriété « Domaine » jm-optiprocess.fr, validée le 21/12/2026, sitemap soumis) : **ne pas le supprimer**. Les enregistrements DNS sont gérés dans Wix (Domaines → … → Gérer les enregistrements DNS) ; Wix ne propose pas les enregistrements AAAA, ils ne sont pas indispensables.
 
 Supprimer les enregistrements A/AAAA ou la redirection « parking » créés par défaut par le registraire. Puis dans GitHub : Settings → Pages → Custom domain = `jm-optiprocess.fr`, et cocher **Enforce HTTPS** dès que la case est disponible (certificat créé automatiquement, jusqu'à 24 h).
 
