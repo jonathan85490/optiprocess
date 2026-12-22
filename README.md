@@ -67,12 +67,6 @@ Le sujet se présélectionne selon le lien suivi :
 
 Pour recevoir les messages sans passer par la messagerie du visiteur, il faudra brancher un service de formulaire (Formspree, Tally, Make, etc.) chez l'hébergeur.
 
-## À compléter avant la mise en ligne
-
-Dans `mentions-legales.html` (champs en pointillés) :
-- SIREN / SIRET
-- Adresse de l'activité
-
 ## Nom de domaine : jm-optiprocess.fr
 
 Le site est hébergé par GitHub Pages (dépôt jonathan85490/optiprocess) et servi sur **https://jm-optiprocess.fr/** grâce au fichier `CNAME`.
